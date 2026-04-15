@@ -1,0 +1,1204 @@
+<html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Летний джем — ИТ-смена офлайн</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&amp;family=Onest:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0d0d0d;
+    --paper: #faf8f3;
+    --accent: #7c3aed;
+    --accent2: #ffcd00;
+    --accent3: #00c27f;
+    --muted: #6b6560;
+    --card-bg: #fff;
+    --border: #e5e0d8;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Onest', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    background: #fff;
+    padding: 60px 56px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+  }
+
+  .hero-left::after {
+    content: '';
+    position: absolute;
+    right: -40px;
+    top: 0; bottom: 0;
+    width: 80px;
+    background: #fff;
+    clip-path: polygon(0 0, 0 100%, 100% 50%);
+    z-index: 2;
+  }
+
+  .hero-right {
+    background: var(--accent);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 60px 56px 60px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-right::before {
+    content: '🕹️';
+    font-size: 260px;
+    position: absolute;
+    right: -20px;
+    bottom: -20px;
+    opacity: 0.18;
+    line-height: 1;
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(-4deg); }
+    50% { transform: translateY(-20px) rotate(4deg); }
+  }
+
+  .badge {
+    display: inline-block;
+    background: var(--accent2);
+    color: var(--ink);
+    font-family: 'Unbounded', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 7px 14px;
+    border-radius: 100px;
+    margin-bottom: 28px;
+  }
+
+  .hero-title {
+    font-family: 'Unbounded', sans-serif;
+    font-size: clamp(42px, 5vw, 68px);
+    font-weight: 900;
+    color: var(--ink);
+    line-height: 1.05;
+    margin-bottom: 8px;
+    letter-spacing: -0.02em;
+  }
+
+  .hero-title span {
+    color: var(--accent2);
+  }
+
+  .hero-subtitle {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 36px;
+    letter-spacing: 0.04em;
+  }
+
+  .hero-desc {
+    font-size: 17px;
+    color: var(--ink);
+    line-height: 1.65;
+    max-width: 380px;
+    margin-bottom: 40px;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 28px;
+    flex-wrap: wrap;
+  }
+
+  .stat-item {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .stat-number {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 32px;
+    font-weight: 900;
+    color: var(--accent2);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  .hero-tagline {
+    font-family: 'Unbounded', sans-serif;
+    font-size: clamp(28px, 3.5vw, 44px);
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    position: relative;
+    z-index: 1;
+    margin-bottom: 20px;
+  }
+
+  .hero-tagline .underline {
+    text-decoration: underline;
+    text-decoration-color: var(--ink);
+    text-underline-offset: 6px;
+  }
+
+  .hero-note {
+    font-size: 16px;
+    color: rgba(255,255,255,0.85);
+    line-height: 1.5;
+    max-width: 340px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* SECTIONS */
+  .section {
+    padding: 80px 60px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 14px;
+  }
+
+  .section-title {
+    font-family: 'Unbounded', sans-serif;
+    font-size: clamp(28px, 3vw, 40px);
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 48px;
+  }
+
+  /* SKILLS GRID */
+  .skills-section {
+    background: var(--paper);
+    padding: 80px 0;
+  }
+
+  .skills-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 60px;
+  }
+
+  .skills-section .section-label {
+    color: var(--accent);
+  }
+
+  .skills-section .section-title {
+    color: var(--ink);
+    margin-bottom: 56px;
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--border);
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .skill-card {
+    background: #fff;
+    padding: 32px 28px;
+    transition: background 0.2s;
+  }
+
+  .skill-card:hover {
+    background: var(--accent3);
+  }
+
+  .skill-card:hover .skill-name,
+  .skill-card:hover .skill-desc,
+  .skill-card:hover .skill-type {
+    color: #fff;
+  }
+
+  .skill-icon {
+    font-size: 32px;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .skill-type {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+    transition: color 0.2s;
+  }
+
+  .skill-name {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 10px;
+    line-height: 1.25;
+    transition: color 0.2s;
+  }
+
+  .skill-desc {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.55;
+    transition: color 0.2s;
+  }
+
+  /* TIMELINE */
+  .timeline-section {
+    background: var(--paper);
+    padding: 80px 0;
+  }
+
+  .timeline-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 60px;
+  }
+
+  .weeks {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .week-card {
+    border-radius: 20px;
+    padding: 36px 36px 36px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .week-card.week1 {
+    background: #e8e0f8;
+    color: var(--ink);
+  }
+
+  .week-card.week2 {
+    background: var(--accent);
+    color: #fff;
+  }
+
+  .week-num {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 100px;
+    font-weight: 900;
+    opacity: 0.08;
+    position: absolute;
+    right: 20px;
+    top: -10px;
+    line-height: 1;
+  }
+
+  .week-label {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    opacity: 0.6;
+    margin-bottom: 8px;
+  }
+
+  .week-title {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 22px;
+    font-weight: 900;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    position: relative;
+  }
+
+  .week-items {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    position: relative;
+  }
+
+  .week-items li {
+    font-size: 14px;
+    line-height: 1.45;
+    opacity: 0.85;
+    padding-left: 20px;
+    position: relative;
+  }
+
+  .week-items li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    opacity: 0.6;
+  }
+
+  /* GUILDS */
+  .guilds-section {
+    background: #f5f0e8;
+    padding: 80px 0;
+  }
+
+  .guilds-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 60px;
+  }
+
+  .guilds-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .guild-card {
+    background: var(--card-bg);
+    border-radius: 16px;
+    padding: 28px 24px;
+    border: 2px solid transparent;
+    transition: border-color 0.2s, transform 0.2s;
+    cursor: default;
+  }
+
+  .guild-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-4px);
+  }
+
+  .guild-emoji {
+    font-size: 36px;
+    margin-bottom: 14px;
+    display: block;
+  }
+
+  .guild-name {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .guild-tool {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 12px;
+    font-weight: 500;
+  }
+
+  .guild-project {
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+
+  /* WHAT THEY GET */
+  .outcomes-section {
+    background: var(--paper);
+    padding: 80px 0;
+  }
+
+  .outcomes-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 60px;
+  }
+
+  .outcomes-section .section-title {
+    color: var(--ink);
+  }
+
+  .outcomes-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+
+  .outcome-card {
+    background: #fff;
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    padding: 24px 20px;
+    color: var(--ink);
+  }
+
+  .outcome-icon {
+    font-size: 28px;
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  .outcome-title {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+
+  .outcome-text {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* TEAM */
+  .team-section {
+    padding: 80px 0;
+    background: var(--paper);
+  }
+
+  .team-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 60px;
+  }
+
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+
+  .team-card {
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    padding: 24px 20px;
+    background: #fff;
+  }
+
+  .team-role-icon {
+    font-size: 32px;
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  .team-role {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .team-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* PORTFOLIO */
+  .portfolio-section {
+    background: #fff;
+    padding: 80px 0;
+  }
+
+  .portfolio-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 60px;
+  }
+
+  .portfolio-section .section-label {
+    color: var(--accent3);
+  }
+
+  .portfolio-section .section-title {
+    color: var(--ink);
+  }
+
+  .portfolio-cards {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+  }
+
+  .portfolio-card {
+    background: #fdf3e7;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 16px;
+    text-align: center;
+  }
+
+  .portfolio-card-icon {
+    font-size: 28px;
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  .portfolio-card-text {
+    font-size: 13px;
+    color: var(--ink);
+    line-height: 1.4;
+  }
+
+  /* GAMIFICATION */
+  .gamification-section {
+    padding: 80px 0;
+    background: #f5f0e8;
+  }
+
+  .gamification-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .roles-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .role-item {
+    background: #fff;
+    border-radius: 12px;
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  .role-emoji {
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+
+  .role-name {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+
+  .role-condition {
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  /* CTA FOOTER */
+  .cta-section {
+    background: var(--accent);
+    padding: 80px 60px;
+    text-align: center;
+  }
+
+  .cta-title {
+    font-family: 'Unbounded', sans-serif;
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    letter-spacing: -0.02em;
+  }
+
+  .cta-note {
+    font-size: 17px;
+    color: rgba(255,255,255,0.8);
+    margin-bottom: 8px;
+  }
+
+  .cta-bonus {
+    display: inline-block;
+    background: var(--ink);
+    color: var(--accent2);
+    font-family: 'Unbounded', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 10px 22px;
+    border-radius: 100px;
+    margin-top: 20px;
+    letter-spacing: 0.04em;
+  }
+
+  /* DIVIDER BAND */
+  .band {
+    background: var(--accent2);
+    padding: 20px 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .band-inner {
+    display: inline-flex;
+    gap: 40px;
+    animation: marquee 18s linear infinite;
+  }
+
+  .band-item {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink);
+    flex-shrink: 0;
+  }
+
+  .band-dot {
+    color: var(--accent);
+  }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* SCHEDULE HIGHLIGHT */
+  .schedule-section {
+    padding: 80px 0;
+    background: var(--paper);
+  }
+
+  .schedule-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 60px;
+  }
+
+  .day-example {
+    border: 2px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    background: #fff;
+  }
+
+  .day-header {
+    background: var(--accent);
+    padding: 24px 32px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .day-num {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent2);
+    letter-spacing: 0.1em;
+  }
+
+  .day-name {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 18px;
+    font-weight: 900;
+    color: #fff;
+  }
+
+  .schedule-rows {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .schedule-row {
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    gap: 16px;
+    padding: 14px 24px;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+    align-items: center;
+  }
+
+  .schedule-row:last-child {
+    border-bottom: none;
+  }
+
+  .srow-time {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .srow-name {
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .srow-tag {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 100px;
+    white-space: nowrap;
+  }
+
+  .tag-game { background: #fff0e8; color: #ff4d1c; }
+  .tag-learn { background: #e8f5ff; color: #0066cc; }
+  .tag-food { background: #e8fff5; color: #00a865; }
+  .tag-reflect { background: #f5e8ff; color: #8833cc; }
+  .tag-create { background: #fff8e8; color: #cc7700; }
+
+  /* ── TABLET (≤ 900px) ── */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 48px 32px; }
+    .hero-left::after { display: none; }
+    .hero-right { padding: 48px 32px; }
+    .hero-right::before { font-size: 180px; }
+
+    .skills-grid { grid-template-columns: 1fr 1fr; }
+    .guilds-grid { grid-template-columns: 1fr 1fr; }
+    .outcomes-grid { grid-template-columns: 1fr 1fr; }
+    .team-grid { grid-template-columns: 1fr 1fr; }
+    .portfolio-cards { grid-template-columns: 1fr 1fr 1fr; }
+    .weeks { grid-template-columns: 1fr; }
+    .gamification-inner { grid-template-columns: 1fr; gap: 40px; }
+
+    .section,
+    .skills-inner, .timeline-inner, .guilds-inner,
+    .outcomes-inner, .team-inner, .portfolio-inner,
+    .schedule-inner, .gamification-inner { padding-left: 24px; padding-right: 24px; }
+
+    .section,
+    .skills-section, .timeline-section, .guilds-section,
+    .outcomes-section, .team-section, .portfolio-section,
+    .gamification-section, .schedule-section { padding-top: 56px; padding-bottom: 56px; }
+
+    .cta-section { padding: 60px 24px; }
+
+    .schedule-row { grid-template-columns: 100px 1fr; gap: 12px; padding: 14px 20px; }
+    .srow-tag { display: none; }
+  }
+
+  /* ── MOBILE (≤ 480px) ── */
+  @media (max-width: 480px) {
+    .hero-left { padding: 36px 20px 40px; }
+    .hero-right { padding: 36px 20px 48px; }
+    .hero-right::before { font-size: 120px; opacity: 0.12; }
+
+    .hero-title { font-size: 40px; }
+    .hero-tagline { font-size: 28px; }
+    .hero-desc { font-size: 15px; max-width: 100%; }
+    .hero-note { font-size: 14px; max-width: 100%; }
+
+    .hero-stats { gap: 20px; }
+    .stat-number { font-size: 26px; }
+    .stat-label { font-size: 12px; }
+
+    .section-title { font-size: 22px; margin-bottom: 28px; }
+
+    .skills-grid { grid-template-columns: 1fr; gap: 2px; }
+    .guilds-grid { grid-template-columns: 1fr; gap: 12px; }
+    .outcomes-grid { grid-template-columns: 1fr; gap: 12px; }
+    .team-grid { grid-template-columns: 1fr; gap: 12px; }
+    .portfolio-cards { grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .section,
+    .skills-inner, .timeline-inner, .guilds-inner,
+    .outcomes-inner, .team-inner, .portfolio-inner,
+    .schedule-inner, .gamification-inner { padding-left: 16px; padding-right: 16px; }
+
+    .section,
+    .skills-section, .timeline-section, .guilds-section,
+    .outcomes-section, .team-section, .portfolio-section,
+    .gamification-section, .schedule-section { padding-top: 44px; padding-bottom: 44px; }
+
+    .cta-section { padding: 48px 16px; }
+    .cta-title { font-size: 26px; }
+    .cta-note { font-size: 15px; }
+
+    .week-card { padding: 24px 20px; }
+    .week-num { font-size: 72px; }
+    .week-title { font-size: 18px; }
+
+    .schedule-row {
+      grid-template-columns: 1fr;
+      gap: 4px;
+      padding: 14px 16px;
+    }
+    .srow-time {
+      font-size: 11px;
+      color: var(--accent);
+    }
+    .srow-name { font-size: 14px; }
+    .srow-tag { display: none; }
+
+    .day-header { padding: 16px 20px; flex-direction: column; align-items: flex-start; gap: 4px; }
+    .day-name { font-size: 15px; }
+
+    .gamification-inner { gap: 32px; }
+
+    .band-item { font-size: 11px; }
+    .band-inner { gap: 28px; }
+  }
+</style>
+<style type="text/css" id="operaUserStyle"></style></head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="badge">ИТ-интенсив · Лето 2026</div>
+    <div class="hero-title">Летний<br><span>Джем</span></div>
+    <div class="hero-subtitle">Интенсив офлайн · Лето 2026</div>
+    <p class="hero-desc">Две недели, где дети создают настоящий игровой мир — программируют, рисуют 3D-персонажей, делают анимации и дружат с теми, кто думает так же.</p>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-number">2</div>
+        <div class="stat-label">недели офлайн</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">10</div>
+        <div class="stat-label">насыщенных дней</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">3</div>
+        <div class="stat-label">направления</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-tagline">Не просто<br>курс —<br><span class="underline">смена,</span><br>которую<br>запомнят.</div>
+    <p class="hero-note">Главный результат — не диплом. Это дружба, уверенность в себе и проект, который ребёнок сделал своими руками.</p>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="band">
+  <div class="band-inner">
+    <span class="band-item">Scratch</span><span class="band-dot">✦</span>
+    <span class="band-item">Blender</span><span class="band-dot">✦</span>
+    <span class="band-item">Python</span><span class="band-dot">✦</span>
+    <span class="band-item">3D-моделирование</span><span class="band-dot">✦</span>
+    <span class="band-item">ИИ-инструменты</span><span class="band-dot">✦</span>
+    <span class="band-item">Командная работа</span><span class="band-dot">✦</span>
+    <span class="band-item">Игры каждый день</span><span class="band-dot">✦</span>
+    <span class="band-item">Приглашённые спикеры</span><span class="band-dot">✦</span>
+    <span class="band-item">Scratch</span><span class="band-dot">✦</span>
+    <span class="band-item">Blender</span><span class="band-dot">✦</span>
+    <span class="band-item">Python</span><span class="band-dot">✦</span>
+    <span class="band-item">3D-моделирование</span><span class="band-dot">✦</span>
+    <span class="band-item">ИИ-инструменты</span><span class="band-dot">✦</span>
+    <span class="band-item">Командная работа</span><span class="band-dot">✦</span>
+    <span class="band-item">Игры каждый день</span><span class="band-dot">✦</span>
+    <span class="band-item">Приглашённые спикеры</span><span class="band-dot">✦</span>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<section class="skills-section">
+  <div class="skills-inner">
+    <div class="section-label">Что прокачаем</div>
+    <div class="section-title">Хард и софт скиллы<br>в одной смене</div>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <span class="skill-icon">💻</span>
+        <div class="skill-type">Хард скилл</div>
+        <div class="skill-name">Scratch / Python</div>
+        <div class="skill-desc">Игровые механики, боты и скрипты. Не «изучают» — делают реальный проект.</div>
+      </div>
+      <div class="skill-card">
+        <span class="skill-icon">🎨</span>
+        <div class="skill-type">Хард скилл</div>
+        <div class="skill-name">3D и анимация в Blender</div>
+        <div class="skill-desc">Персонажи, объекты и сцены для общего игрового мира. Профессиональный инструмент индустрии.</div>
+      </div>
+      <div class="skill-card">
+        <span class="skill-icon">🤖</span>
+        <div class="skill-type">Хард скилл</div>
+        <div class="skill-name">ИИ-инструменты</div>
+        <div class="skill-desc">AI для генерации идей, написания кода и создания контента — как профессионалы в 2026.</div>
+      </div>
+      <div class="skill-card">
+        <span class="skill-icon">🤝</span>
+        <div class="skill-type">Софт скилл</div>
+        <div class="skill-name">Работа в команде</div>
+        <div class="skill-desc">Каждое задание — командное. Роли, совместные питчи, тренинги на слушание и договорённость.</div>
+      </div>
+      <div class="skill-card">
+        <span class="skill-icon">🎤</span>
+        <div class="skill-type">Софт скилл</div>
+        <div class="skill-name">Презентация идей</div>
+        <div class="skill-desc">Питчи за 60 секунд, защита концептов перед гостями из индустрии. Ребёнок перестаёт бояться говорить публично.</div>
+      </div>
+      <div class="skill-card">
+        <span class="skill-icon">🧠</span>
+        <div class="skill-type">Мышление</div>
+        <div class="skill-name">Дизайн-мышление</div>
+        <div class="skill-desc">Мозговые штурмы, карты миров, придумывание концептов. Фантазия становится рабочим инструментом.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GUILDS -->
+<section class="guilds-section">
+  <div class="guilds-inner">
+    <div class="section-label">Как устроена смена</div>
+    <div class="section-title">Три инструмента —<br>каждый попробует всё</div>
+    <p style="font-size:16px; color:var(--muted); max-width:600px; margin-bottom:40px; line-height:1.6;">Никакой специализации — все дети поочерёдно работают в каждом из трёх направлений. Примерно поровну по дням. Итог — один общий проект «Новый игровой мир», в котором каждый сделал всё.</p>
+    <div class="guilds-grid">
+      <div class="guild-card">
+        <span class="guild-emoji">🐱</span>
+        <div class="guild-name">Scratch</div>
+        <div class="guild-tool">Анимация и игровая механика</div>
+        <div class="guild-project">Мультики, анимации и интерактивные сцены для общего игрового мира.</div>
+      </div>
+      <div class="guild-card">
+        <span class="guild-emoji">💻</span>
+        <div class="guild-name">Blender</div>
+        <div class="guild-tool">3D-моделирование</div>
+        <div class="guild-project">Персонажи, локации и объекты нового мира — объёмные и настоящие.</div>
+      </div>
+      <div class="guild-card">
+        <span class="guild-emoji">🤖</span>
+        <div class="guild-name">Python / AI</div>
+        <div class="guild-tool">Программирование и ИИ</div>
+        <div class="guild-project">Код, боты и ИИ-инструменты — учимся автоматизировать и создавать умные штуки.</div>
+      </div>
+    </div>
+    <div style="margin-top:28px; background:#fff; border-radius:16px; padding:28px; border:2px solid var(--accent); display:flex; gap:20px; align-items:flex-start;">
+      <span style="font-size:32px; flex-shrink:0;">🎯</span>
+      <div>
+        <div style="font-family:'Unbounded',sans-serif; font-size:15px; font-weight:700; margin-bottom:8px;">За две недели ребёнок попробует всё</div>
+        <p style="font-size:14px; color:var(--muted); line-height:1.55;">Не нужно выбирать одно направление и упускать остальное. Все дети проходят Scratch, Blender и Python по очереди — и в итоге понимают, что им по-настоящему нравится.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="timeline-section">
+  <div class="timeline-inner">
+    <div class="section-label">Программа</div>
+    <div class="section-title">2 недели — 2 главы</div>
+    <div class="weeks">
+      <div class="week-card week1">
+        <div class="week-num">1</div>
+        <div class="week-label">Неделя первая</div>
+        <div class="week-title">«Знакомимся и погружаемся»</div>
+        <ul class="week-items">
+          <li>Большой кикофф — объявление темы</li>
+          <li>Знакомства и игры-айсбрейкеры</li>
+          <li>Мозговой штурм: придумываем игровой мир</li>
+          <li>Первый урок с ИИ-инструментами</li>
+          <li>Игра «Картограф мира» — рисуем воображаемые земли</li>
+          <li>Питчи игровых концептов за 60 секунд</li>
+          <li>Церемония наград первой недели</li>
+        </ul>
+      </div>
+      <div class="week-card week2">
+        <div class="week-num">2</div>
+        <div class="week-label">Неделя вторая</div>
+        <div class="week-title">«Точим инструменты»</div>
+        <ul class="week-items">
+          <li>Углублённая работа над проектом</li>
+          <li>Гость из индустрии — живой фидбек</li>
+          <li>QR-квест: командное приключение</li>
+          <li>Создание финального проекта</li>
+          <li>Финальная полировка и сборка проекта</li>
+          <li>🏆 Финальная церемония: показ, награды, сертификаты</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCHEDULE -->
+<section class="schedule-section">
+  <div class="schedule-inner">
+    <div class="section-label">Каждый день смены</div>
+    <div class="section-title">Типичный день</div>
+    <div class="day-example">
+      <div class="schedule-rows">
+        <div class="schedule-row" style="background:#7c3aed;">
+          <div class="srow-time" style="color:#ffcd00;">9:30</div>
+          <div class="srow-name" style="color:#fff;">Открытие дня — игра, активность, кикофф</div>
+        </div>
+        <div class="schedule-row" style="background:#fef3c7;">
+          <div class="srow-time" style="color:#92400e;">11:00</div>
+          <div class="srow-name" style="color:#0d0d0d;">Урок по направлению — Scratch / Python / Blender / ИИ</div>
+        </div>
+        <div class="schedule-row" style="background:#fdf4e3;">
+          <div class="srow-time" style="color:#92400e;">12:00</div>
+          <div class="srow-name" style="color:#0d0d0d;">Обед — горячее питание</div>
+        </div>
+        <div class="schedule-row" style="background:#ede9fe;">
+          <div class="srow-time" style="color:#5b21b6;">13:00</div>
+          <div class="srow-name" style="color:#0d0d0d;">Игры и активности — квиз, квест, настолки, кино</div>
+        </div>
+        <div class="schedule-row" style="background:#fef3c7;">
+          <div class="srow-time" style="color:#92400e;">14:00</div>
+          <div class="srow-name" style="color:#0d0d0d;">Урок по направлению — Scratch / Python / Blender / ИИ</div>
+        </div>
+        <div class="schedule-row" style="background:#d1fae5;">
+          <div class="srow-time" style="color:#065f46;">15:00</div>
+          <div class="srow-name" style="color:#0d0d0d;">Полдник — перекус и общение</div>
+        </div>
+        <div class="schedule-row" style="background:#fce7f3;">
+          <div class="srow-time" style="color:#831843;">16:00</div>
+          <div class="srow-name" style="color:#0d0d0d;">Итоги дня — рефлексия, награды, итоги</div>
+        </div>
+        <div class="schedule-row" style="background:#f1f5f9;">
+          <div class="srow-time" style="color:#334155;">17:00</div>
+          <div class="srow-name" style="color:#0d0d0d;">Завершение дня — расходимся по домам</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OUTCOMES -->
+<section class="outcomes-section">
+  <div class="outcomes-inner">
+    <div class="section-label">Что получит ребёнок</div>
+    <div class="section-title">Уходит не с пустыми руками</div>
+    <div class="outcomes-grid">
+      <div class="outcome-card">
+        <span class="outcome-icon">📁</span>
+        <div class="outcome-title">Готовый проект в портфолио</div>
+        <div class="outcome-text">Ссылка на итоговый проект — можно показывать как достижение.</div>
+      </div>
+      <div class="outcome-card">
+        <span class="outcome-icon">🏅</span>
+        <div class="outcome-title">Сертификат участника</div>
+        <div class="outcome-text">С перечнем освоенных навыков и ролей в команде.</div>
+      </div>
+      <div class="outcome-card">
+        <span class="outcome-icon">🎬</span>
+        <div class="outcome-title">Видео всех дней смены</div>
+        <div class="outcome-text">Смонтированный ролик для каждого участника — общая память.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="team-section">
+  <div class="team-inner">
+    <div class="section-label">Команда</div>
+    <div class="section-title">Взрослые, которые рядом</div>
+    <div class="team-grid">
+      <div class="team-card">
+        <span class="team-role-icon">🧙</span>
+        <div class="team-role">Администратор</div>
+        <div class="team-desc">Участвует в открытии и выпуске. Главный хранитель атмосферы.</div>
+      </div>
+      <div class="team-card">
+        <span class="team-role-icon">👨‍💻</span>
+        <div class="team-role">Преподаватель</div>
+        <div class="team-desc">Участвует в проекте на равных — вдохновляет и делает рядом с детьми.</div>
+      </div>
+      <div class="team-card">
+        <span class="team-role-icon">🎯</span>
+        <div class="team-role">Тьютор</div>
+        <div class="team-desc">Выдаёт награды, организует активности, модерирует встречи. Душа смены.</div>
+      </div>
+      <div class="team-card">
+        <span class="team-role-icon">🎤</span>
+        <div class="team-role">Приглашённый спикер</div>
+        <div class="team-desc">Настоящий профессионал из индустрии смотрит работы детей и даёт живой фидбек.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- PRICE -->
+<section class="outcomes-section" style="background:#fff;">
+  <div class="outcomes-inner">
+    <div class="section-label">Стоимость</div>
+    <div class="section-title">Участие в смене</div>
+    <div style="display:flex; flex-direction:column; gap:16px;">
+      <div style="background:var(--paper); border:2px solid var(--border); border-radius:20px; padding:32px;">
+        <div style="font-family:'Unbounded',sans-serif; font-size:48px; font-weight:900; color:var(--ink); line-height:1; margin-bottom:8px;">20 000 ₽</div>
+        <div style="font-size:14px; color:var(--muted);">за 2 недели смены · для одного участника</div>
+      </div>
+      <div style="background:var(--accent); border-radius:20px; padding:28px 32px; display:flex; gap:20px; align-items:center;">
+        <span style="font-size:36px; flex-shrink:0;">🎁</span>
+        <div>
+          <div style="font-family:'Unbounded',sans-serif; font-size:16px; font-weight:900; color:#fff; margin-bottom:6px;">Приведи друга — получи скидку!</div>
+          <div style="font-size:14px; color:rgba(255,255,255,0.85); line-height:1.6;">Подробности у администратора</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTS -->
+<section class="outcomes-section" style="background:var(--paper);">
+  <div class="outcomes-inner">
+    <div class="section-label">Контакты</div>
+    <div class="section-title">Свяжитесь с нами</div>
+    <div style="display:flex; flex-direction:column; gap:12px; max-width:560px;">
+      <div style="background:#fff; border:2px solid var(--border); border-radius:16px; padding:20px 24px; display:flex; align-items:center; gap:16px;">
+        <span style="font-size:24px; flex-shrink:0;">📞</span>
+        <div>
+          <div style="font-family:'Unbounded',sans-serif; font-size:18px; font-weight:700; color:var(--ink);">+7 (917) 249-54-24</div>
+          <div style="font-size:13px; color:var(--muted); margin-top:3px;">Телефон администратора</div>
+        </div>
+      </div>
+      <div style="background:#fff; border:2px solid var(--border); border-radius:16px; padding:20px 24px; display:flex; align-items:center; gap:16px;">
+        <span style="font-size:24px; flex-shrink:0;">✈️</span>
+        <div>
+          <div style="font-family:'Unbounded',sans-serif; font-size:18px; font-weight:700; color:var(--accent);">@academy_it_art</div>
+          <div style="font-size:13px; color:var(--muted); margin-top:3px;">Телеграм администратора</div>
+        </div>
+      </div>
+      <div style="background:#fff; border:2px solid var(--border); border-radius:16px; padding:20px 24px; display:flex; align-items:center; gap:16px;">
+        <span style="font-size:24px; flex-shrink:0;">💬</span>
+        <div>
+          <a href="https://t.me/wellkid_academy" style="font-family:'Unbounded',sans-serif; font-size:15px; font-weight:700; color:var(--accent); text-decoration:none;">t.me/wellkid_academy</a>
+          <div style="font-size:13px; color:var(--muted); margin-top:3px;">Группа Академии цифровых навыков в Телеграм</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-title">Обучение, которое не хочется бросать даже летом</div>
+  <p class="cta-note">Практические навыки, готовый проект, настоящие друзья — за две недели</p>
+</section>
+
+
+
+</body></html>
